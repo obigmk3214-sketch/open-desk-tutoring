@@ -11,7 +11,7 @@ and written as a login page (gate.html) at its own address:
   index.html, about/index.html, sign-up/index.html, contact/index.html
 
 All pages share one salt, so the key a visitor saves with "Remember me" opens
-every page. A fresh salt is chosen on each build.
+every page, and the salt is stored in .site-salt so the key also survives rebuilds.
 
 Usage:  SITE_PASSWORD='...' python3 build.py
 The password is never written to any file.
@@ -43,7 +43,17 @@ def read(*parts):
 
 template = read("src", "template.html")
 gate = read("gate.html")
-salt = os.urandom(16)
+# The salt is kept in .site-salt and reused on every build, so a visitor's saved
+# "Remember me" key keeps working after the site is updated. (A salt is not a
+# secret.) Delete the file to force everyone to enter the password again.
+salt_path = os.path.join(here, ".site-salt")
+if os.path.exists(salt_path):
+    with open(salt_path) as f:
+        salt = bytes.fromhex(f.read().strip())
+else:
+    salt = os.urandom(16)
+    with open(salt_path, "w") as f:
+        f.write(salt.hex() + "\n")
 key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ITERATIONS, 32)
 
 for name, (src, folder) in PAGES.items():
