@@ -28,6 +28,7 @@ PAGES = {
     "signup": ("sign-up.html", "sign-up"),
     "contact": ("contact.html", "contact"),
     "privacy": ("privacy.html", "privacy"),
+    "volunteer": ("volunteer.html", "volunteer"),
 }
 
 here = os.path.dirname(os.path.abspath(__file__))
