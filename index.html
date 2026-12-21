@@ -330,6 +330,39 @@ body:has(#contactForm) .float-msg { display: none; }
 .quick-form h3 { font-size: 1.25rem; }
 .quick-form textarea { min-height: 90px; }
 
+/* Account page */
+.acct { max-width: 860px; margin: 0 auto; display: grid; gap: 1.5rem; }
+.acct .form { box-shadow: var(--shadow); }
+.choice-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.choice-card { text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 1.3rem 1.4rem; cursor: pointer; display: grid; gap: .35rem; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.choice-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.choice-card b { font-size: 1.1rem; }
+.choice-card span { color: var(--muted); font-size: .95rem; }
+.status-card { border-radius: 18px; padding: 1.6rem 1.75rem; display: grid; gap: .6rem; }
+.status-card.found { background: var(--green-tint); border: 1.5px solid color-mix(in srgb, var(--green) 35%, transparent); }
+.status-card.waiting { background: var(--ochre-tint); border: 1.5px solid color-mix(in srgb, var(--ochre) 35%, transparent); }
+.status-card h2 { font-size: 1.6rem; }
+.status-card dl { margin: .4rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1.25rem; }
+.status-card dt { color: var(--muted); font-weight: 600; }
+.status-card dd { margin: 0; font-weight: 600; }
+.acct-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; color: var(--muted); font-size: .95rem; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.code-input { font-size: 1.6rem !important; letter-spacing: .4em; text-align: center; max-width: 240px; font-variant-numeric: tabular-nums; }
+.lengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.lengths div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.2rem 1.3rem; display: grid; gap: .2rem; }
+.lengths b { font-family: var(--serif); font-size: 2rem; font-weight: 500; color: var(--green); line-height: 1.1; }
+.lengths span { color: var(--muted); }
+.avail-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table.avail { border-collapse: collapse; width: 100%; min-width: 320px; font-size: .85rem; user-select: none; touch-action: pan-y; }
+@media (max-width: 480px) { table.avail { min-width: 0; table-layout: fixed; } .avail th[scope="row"] { width: 40px; font-size: .7rem; } .avail th { padding: .35rem .1rem; font-size: .75rem; } .avail th[scope="row"] { padding-right: .3rem; } .avail td { padding: 1px; } .avail button { height: 28px; border-radius: 4px; } }
+.avail th { padding: .45rem .3rem; color: var(--muted); font-weight: 600; background: var(--bg-alt); }
+.avail th[scope="row"] { text-align: right; padding-right: .6rem; white-space: nowrap; width: 1%; }
+.avail td { padding: 2px; border-top: 1px solid var(--line); }
+.avail button { width: 100%; height: 30px; border: 0; border-radius: 6px; background: var(--bg-alt); cursor: pointer; font: inherit; font-size: .75rem; color: transparent; }
+.avail button:hover { background: color-mix(in srgb, var(--green) 18%, var(--bg-alt)); }
+.avail button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+.avail-tools { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; font-size: .9rem; color: var(--muted); }
+
 /* Long-form text pages */
 .prose-page { max-width: 70ch; display: grid; gap: 1rem; }
 .prose-page h2 { font-size: 1.6rem; margin-top: 1.5rem; }
@@ -412,7 +445,7 @@ body:has(#contactForm) .float-msg { display: none; }
     <div>
       <p class="eyebrow">A tutoring charity</p>
       <h1>Tutoring for children, <em>completely free.</em></h1>
-      <p class="lede">Oak & Ink Tutoring is a charity. We tutor children for free, so cost is never the reason a child misses out on extra help.</p>
+      <p class="lede">Oak & Ink Tutoring is a charity. We tutor children aged 6 to 16 for free, online over Zoom, so cost is never the reason a child misses out on extra help.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="./sign-up/">Sign up a child <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-outline" href="./about/">About us</a>
@@ -461,6 +494,7 @@ body:has(#contactForm) .float-msg { display: none; }
       <h2>Tutoring that doesn't depend on what families can pay</h2>
       <p class="muted">Every child can benefit from someone sitting down with them to work through what they're finding difficult. Oak & Ink Tutoring offers that for free.</p>
       <p class="muted">All our tutors are verified students: older students helping younger ones.</p>
+      <p class="muted"><b>How our tutors are vetted.</b> Every tutor goes through the same steps. They apply, verify that they are a student, and have an interview with us. Only then do they become an Oak & Ink tutor.</p>
       <div style="margin-top:.5rem"><a class="btn btn-outline" href="./about/">Learn more about us <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -475,9 +509,24 @@ body:has(#contactForm) .float-msg { display: none; }
     <ol class="timeline" data-reveal>
       <li><h3>Fill in the form</h3><p>A parent or guardian completes the short sign-up form online.</p></li>
       <li><h3>We get in touch</h3><p>We contact you to talk about what your child needs help with.</p></li>
-      <li><h3>Tutoring begins</h3><p>Once we have talked it through with you, your child starts tutoring.</p></li>
+      <li><h3>Tutoring begins</h3><p>Once we have talked it through with you, your child starts tutoring online over Zoom.</p></li>
     </ol>
     <div class="reveal-one" style="margin-top:2.5rem"><a class="btn btn-sun" href="./sign-up/">Go to the sign-up form <span class="arrow" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head reveal-one">
+      <p class="eyebrow">Lessons</p>
+      <h2>How long are lessons?</h2>
+      <p class="muted">Lessons are free and online, over Zoom. How long they last depends on your child’s age.</p>
+    </div>
+    <div class="reveal-one"><div class="lengths">
+        <div><b>20 min</b><span>Ages 6 to 8</span></div>
+        <div><b>30 min</b><span>Ages 9 to 12</span></div>
+        <div><b>45 min</b><span>Ages 13 to 16</span></div>
+      </div></div>
   </div>
 </section>
 
@@ -516,7 +565,8 @@ body:has(#contactForm) .float-msg { display: none; }
     </div>
     <div class="faq" data-reveal>
       <details><summary>How do I sign my child up?<span class="pm" aria-hidden="true">+</span></summary><p>Fill in the <a href="./sign-up/">sign-up form</a>. We will then get in touch with you.</p></details>
-      <details><summary>Who are the tutors?<span class="pm" aria-hidden="true">+</span></summary><p>All our tutors are verified students. Older students tutor younger ones.</p></details>
+      <details><summary>How long are lessons?<span class="pm" aria-hidden="true">+</span></summary><p>20 minutes for ages 6 to 8, 30 minutes for ages 9 to 12, and 45 minutes for ages 13 to 16. Lessons are online, over Zoom.</p></details>
+      <details><summary>Who are the tutors?<span class="pm" aria-hidden="true">+</span></summary><p>All our tutors are students. Older students tutor younger ones. Every tutor applies, verifies that they are a student and has an interview with us before they become a tutor.</p></details>
       <details><summary>Does it cost anything?<span class="pm" aria-hidden="true">+</span></summary><p>No. Oak & Ink Tutoring is a charity and tutoring is free.</p></details>
       <details><summary>What can my child get help with?<span class="pm" aria-hidden="true">+</span></summary><p>Tell us what your child needs help with on the sign-up form, and we will talk it through with you.</p></details>
       <details><summary>I have another question.<span class="pm" aria-hidden="true">+</span></summary><p><a href="./contact/">Send us a message</a> or email obigmk321@gmail.com.</p></details>
@@ -888,6 +938,35 @@ body:has(#contactForm) .float-msg { display: none; }
     });
   }
   function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  // Shared with the account page: field checks, phone formatting and the form endpoint.
+  window.OI = {
+    endpoint: FORM_ENDPOINT,
+    check: check,
+    phone: phoneE164,
+    lookupDomain: lookupDomain,
+    domainStatus: DOMAIN_STATUS,
+    bind: function (form) {
+      var fields = Array.prototype.slice.call(form.querySelectorAll('.field[data-rule]'));
+      form.querySelectorAll('.phone select').forEach(function (s) { if (!s.options.length) fillCountries(s); });
+      fields.forEach(function (f) {
+        if (f._bound) return; f._bound = true;
+        var input = f.querySelector('input, textarea');
+        counter(f);
+        input.addEventListener('blur', function () {
+          if (input.tagName === 'INPUT' && input.type !== 'email') input.value = input.value.trim().replace(/\s+/g, ' ');
+          if (input.type === 'email') input.value = input.value.trim();
+          if (f.dataset.rule === 'phone') formatPhone(f);
+          if (input.value.trim() || f.dataset.touched) { f.dataset.touched = '1'; check(f); }
+        });
+        input.addEventListener('input', function () { if (f.dataset.touched) check(f); });
+        var sel = f.querySelector('select');
+        if (sel) sel.addEventListener('change', function () { if (valueOf(f)) { f.dataset.touched = '1'; check(f); } });
+      });
+      // Returns the fields that fail their checks (and shows their messages).
+      return function () { return fields.filter(function (f) { if (f.closest('[hidden]')) return false; f.dataset.touched = '1'; return !check(f); }); };
+    }
+  };
 
   var signup = document.getElementById('signupForm');
   if (signup) wire(signup, function (phone) {
